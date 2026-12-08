@@ -10,14 +10,14 @@ bug-echo is most effective when the **pattern came from a fix that just shipped*
 The high-leverage loop is **surface → verify → generalize**, three skills working in sequence:
 
 1. **Surface** — `unforget` (or any tracker) shows you a deferred row you're about to mark Fixed.
-2. **Verify** — Before trusting the closure, confirm the fix is real. `radar-suite focus on <symbol>` (or just reading the file) catches stale Open rows where the fix shipped weeks ago and nobody updated the ledger.
+2. **Verify** — Before trusting the closure, confirm the fix is real. Re-running the auditor that produced the finding (or just reading the file) catches stale Open rows where the fix shipped weeks ago and nobody updated the ledger.
 3. **Generalize** — Run `bug-echo` with a one-sentence description of what the fix replaced. The output is a rated list of every echo of that anti-pattern across the codebase — including instances **that haven't crashed yet** but sit under the same runtime conditions.
 
 Bugs that haven't fired yet are the highest-ROI thing in any audit cycle. They cost the same to fix as crashed bugs, but you skip the cost of the crash itself (lost user trust, support tickets, root-cause investigation under deadline). bug-echo is the systematic way to find them.
 
 **Companion skills:**
 - **unforget** (`https://github.com/Terryc21/unforget`) — the surface; consolidates deferred work in one file
-- **radar-suite** (`https://github.com/Terryc21/radar-suite`) — the verifier; confirms the fix is real before bug-echo generalizes
+- **An auditor** such as time-bomb (`https://github.com/Terryc21/time-bomb`) or ui-enhancer (`https://github.com/Terryc21/ui-enhancer`): the verifier, which confirms the fix is real before bug-echo generalizes
 
 bug-echo also runs standalone when you describe the pattern manually (Step 2A below) — useful when no recent fix exists but you've spotted a shape worth chasing.
 
@@ -52,7 +52,7 @@ Before any scanning work, verify the working environment is sane.
    - Detect via Glob whether `Package.swift`, `xcodeproj`, `Cargo.toml`, `package.json`, or a similar build manifest exists in the project root. Note the result in the report header. Do NOT run a build — that's the user's responsibility before applying any fix this skill suggests. If no manifest is detected, mention it but continue scanning. This step is advisory metadata for the report, not a gate.
 
 3. **Resolve output directory:**
-   - **Default:** `.agents/research/`. This is a convention shared with radar-suite, bug-prospector, and other Coffee & Code audit skills; if your project doesn't already use it, this run creates it via `mkdir -p .agents/research/`.
+   - **Default:** `.agents/research/`. This is a convention shared with bug-prospector and other Coffee & Code audit skills; if your project doesn't already use it, this run creates it via `mkdir -p .agents/research/`.
    - **Override:** if the invoking prompt contains `output=<path>` (e.g., `bug-echo output=docs/audits/`), use that path instead. Create it with `mkdir -p` if missing. Trailing slash is optional.
    - Write the resolved path to a variable used by Step 5's report-generation step. The report header should also record the resolved path so the user can find it.
 
@@ -559,15 +559,15 @@ bug-prospector and bug-echo cover opposite halves of the bug-finding loop. bug-e
 
 ## Metadata keys
 
-The frontmatter declares two metadata keys for cross-skill coordination across Coffee & Code's audit family (bug-prospector, radar-suite, workflow-audit, unforget):
+The frontmatter declares two metadata keys for cross-skill coordination across Coffee & Code's audit family (bug-prospector, time-bomb, ui-enhancer, workflow-audit, unforget):
 
 - **`tier`** — where the skill operates in a typical workflow.
   - `execution` (used by bug-echo) — runs in response to a concrete event (a fix landed, a release approaches). Produces an artifact (a report, a commit) the user acts on directly.
   - `planning` — runs before an event to inform a decision (e.g., bug-prospector's forward-looking lenses, unforget's deferred-work survey).
-  - `review` — runs over a finished artifact to grade or audit it (e.g., radar-suite's capstone, app-store-code-review).
+  - `review` — runs over a finished artifact to grade or audit it (e.g., app-store-code-review).
 
 - **`category`** — the domain the skill targets.
   - `debugging` (used by bug-echo) — finds bugs, traces causes, or generalizes fixes.
   - Other current values in the family: `architecture`, `release-prep`, `documentation`, `ui-audit`, `data-model`.
 
-These keys are descriptive metadata only — no router currently reads them at activation time. They exist so users browsing multiple companion skills can recognize the workflow stage at a glance. If a future router or skill-family index starts reading them, the canonical list lives in the radar-suite README.
+These keys are descriptive metadata only — no router currently reads them at activation time. They exist so users browsing multiple companion skills can recognize the workflow stage at a glance. If a future router or skill-family index starts reading them, the list above is the canonical one.

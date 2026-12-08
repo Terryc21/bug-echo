@@ -3,6 +3,12 @@
 All notable changes to bug-echo. Version numbers match the `metadata.version` field in
 `skills/bug-echo/SKILL.md` and both Claude plugin manifests.
 
+## v1.8.1 (2026-12-07)
+
+- The verify step and companion list no longer recommend `/radar-suite`, a router retired
+  when radar-suite was archived. Verify by re-running the auditor that produced the finding
+  (for example time-bomb or ui-enhancer) or by reading the file.
+
 ## v1.8.0 (2026-10-12)
 
 - Consolidate the Claude instructions and local Codex adaptation into one shared skill.

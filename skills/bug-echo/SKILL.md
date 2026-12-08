@@ -3,7 +3,7 @@ name: bug-echo
 description: 'After a bug fix, find and rate other instances of the same defect. Infer and validate a pattern from the fix or use a supplied description, then classify each match against current code. Use for "run bug-echo", "echo this fix", "scan for similar bugs", "find other instances", or an "after-fix scan"; not a general bug hunt without a fix or described pattern.'
 license: Apache-2.0
 metadata:
-  version: 1.8.0
+  version: 1.8.1
   author: Terry Nyberg, Coffee & Code LLC
   tier: execution
   category: debugging

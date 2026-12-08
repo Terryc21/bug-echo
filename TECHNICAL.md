@@ -169,7 +169,7 @@ behave exactly as described above.)*
 ## The report
 
 Reports are written to `.agents/research/YYYY-MM-DD-bug-echo-*.md`. That folder is shared with
-radar-suite, bug-prospector, and the other Coffee & Code skills; it's created if missing. Override
+bug-prospector, time-bomb, and the other Coffee & Code skills; it's created if missing. Override
 with `output=<path>`.
 
 Each report has:
@@ -213,6 +213,6 @@ things depend on — three skills cover the ground in sequence:
 |---|---|---|
 | 1. Find copies | **bug-echo** | Same pattern elsewhere in the project |
 | 2. Look ahead | [**bug-prospector**](https://github.com/Terryc21/bug-prospector) | What else could break that nobody's found |
-| 3. Trace the path | [**radar-suite**](https://github.com/Terryc21/radar-suite) | Whether a user can still get through the flow (SwiftUI) |
+| 3. Trace the path | [**workflow-audit**](https://github.com/Terryc21/workflow-audit) | Whether a user can still get through the flow (SwiftUI) |
 
 Run them in that order. Each answers a question the previous one can't.

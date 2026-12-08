@@ -187,7 +187,8 @@ itself. I'd have done the walk anyway, after paying for a report first.
 is right. Would you need a second file open to know whether the first one is wrong? Do the walk.
 
 For SwiftUI I eventually turned this walk into its own skill,
-[ui-path-radar](https://github.com/Terryc21/radar-suite), because I kept doing it by hand.
+ui-path-radar, because I kept doing it by hand. It has since been retired;
+[workflow-audit](https://github.com/Terryc21/workflow-audit) covers that ground now.
 
 ---
 
@@ -256,13 +257,14 @@ extra steps in front of a small project's scan, it won't be accepted.
 
 ## Related skills
 
-[**bug-prospector**](https://github.com/Terryc21/bug-prospector) — hunt for bugs before a release ·
-[**workflow-audit**](https://github.com/Terryc21/workflow-audit) — trace SwiftUI behaviour ·
-[**radar-suite**](https://github.com/Terryc21/radar-suite) — six skills tracing user paths ·
-[**unforget**](https://github.com/Terryc21/unforget) — one file for everything you deferred ·
-[**prompter**](https://github.com/Terryc21/prompter) — rewrite prompts before running them ·
-[**skill-reviewer**](https://github.com/Terryc21/skill-reviewer) — candid reviews of other skills ·
-[**tutorial-creator**](https://github.com/Terryc21/tutorial-creator) — lessons from your own code
+[**bug-prospector**](https://github.com/Terryc21/bug-prospector): hunt for bugs before a release ·
+[**workflow-audit**](https://github.com/Terryc21/workflow-audit): trace SwiftUI behaviour ·
+[**time-bomb**](https://github.com/Terryc21/time-bomb): Swift code that crashes on aged data ·
+[**ui-enhancer**](https://github.com/Terryc21/ui-enhancer): screen-by-screen SwiftUI review ·
+[**unforget**](https://github.com/Terryc21/unforget): one file for everything you deferred ·
+[**prompter**](https://github.com/Terryc21/prompter): rewrite prompts before running them ·
+[**skill-reviewer**](https://github.com/Terryc21/skill-reviewer): candid reviews of other skills ·
+[**tutorial-creator**](https://github.com/Terryc21/tutorial-creator): lessons from your own code
 
 ---
 

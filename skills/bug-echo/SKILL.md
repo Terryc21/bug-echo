@@ -4,7 +4,7 @@ description: 'After a bug fix, find and rate other instances of the same defect.
 license: Apache-2.0
 metadata:
   version: 1.8.1
-  author: Terry Nyberg, Coffee & Code LLC
+  author: Terry Nyberg, Dark Roast Coding LLC
   tier: execution
   category: debugging
 ---

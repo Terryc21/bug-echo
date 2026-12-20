@@ -169,7 +169,7 @@ behave exactly as described above.)*
 ## The report
 
 Reports are written to `.agents/research/YYYY-MM-DD-bug-echo-*.md`. That folder is shared with
-bug-prospector, time-bomb, and the other Coffee & Code skills; it's created if missing. Override
+bug-prospector, time-bomb, and the other Dark Roast Coding skills; it's created if missing. Override
 with `output=<path>`.
 
 Each report has:

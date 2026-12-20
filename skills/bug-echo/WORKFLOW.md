@@ -52,7 +52,7 @@ Before any scanning work, verify the working environment is sane.
    - Detect via Glob whether `Package.swift`, `xcodeproj`, `Cargo.toml`, `package.json`, or a similar build manifest exists in the project root. Note the result in the report header. Do NOT run a build — that's the user's responsibility before applying any fix this skill suggests. If no manifest is detected, mention it but continue scanning. This step is advisory metadata for the report, not a gate.
 
 3. **Resolve output directory:**
-   - **Default:** `.agents/research/`. This is a convention shared with bug-prospector and other Coffee & Code audit skills; if your project doesn't already use it, this run creates it via `mkdir -p .agents/research/`.
+   - **Default:** `.agents/research/`. This is a convention shared with bug-prospector and other Dark Roast Coding audit skills; if your project doesn't already use it, this run creates it via `mkdir -p .agents/research/`.
    - **Override:** if the invoking prompt contains `output=<path>` (e.g., `bug-echo output=docs/audits/`), use that path instead. Create it with `mkdir -p` if missing. Trailing slash is optional.
    - Write the resolved path to a variable used by Step 5's report-generation step. The report header should also record the resolved path so the user can find it.
 
@@ -559,7 +559,7 @@ bug-prospector and bug-echo cover opposite halves of the bug-finding loop. bug-e
 
 ## Metadata keys
 
-The frontmatter declares two metadata keys for cross-skill coordination across Coffee & Code's audit family (bug-prospector, time-bomb, ui-enhancer, workflow-audit, unforget):
+The frontmatter declares two metadata keys for cross-skill coordination across Dark Roast Coding's audit family (bug-prospector, time-bomb, ui-enhancer, workflow-audit, unforget):
 
 - **`tier`** — where the skill operates in a typical workflow.
   - `execution` (used by bug-echo) — runs in response to a concrete event (a fix landed, a release approaches). Produces an artifact (a report, a commit) the user acts on directly.

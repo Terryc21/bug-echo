@@ -273,7 +273,7 @@ Install it once, invoke bug-echo in your app, and it performs the scan. Two word
 **diff** is the before-and-after of a change you made, which is what bug-echo reads; a **sibling**
 is another place in your project with the same mistake.
 
-**Terry Nyberg**, [Coffee & Code LLC](https://stuffolio.app/). Built while shipping
+**Terry Nyberg**, [Dark Roast Coding LLC](https://darkroastcoding.com/). Built while shipping
 [Stuffolio](https://stuffolio.app) through real App Store submissions. If bug-echo has caught
 something for you, [a coffee](https://buymeacoffee.com/stuffolio) is appreciated — though a note
 about how it went on a non-Swift project is worth more.

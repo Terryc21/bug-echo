@@ -1,80 +1,38 @@
 # bug-echo
 
-![Version](https://img.shields.io/github/v/tag/Terryc21/bug-echo?label=version) ![Last commit](https://img.shields.io/github/last-commit/Terryc21/bug-echo) ![Stars](https://img.shields.io/github/stars/Terryc21/bug-echo?style=flat) ![Issues](https://img.shields.io/github/issues/Terryc21/bug-echo) ![License](https://img.shields.io/github/license/Terryc21/bug-echo) ![Codex + Claude Code](https://img.shields.io/badge/Codex%20%2B%20Claude%20Code-Skill-blueviolet)
+![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FTerryc21%2Fbug-echo%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=blue) ![Last commit](https://img.shields.io/github/last-commit/Terryc21/bug-echo) ![Stars](https://img.shields.io/github/stars/Terryc21/bug-echo?style=flat) ![Issues](https://img.shields.io/github/issues/Terryc21/bug-echo) ![License](https://img.shields.io/github/license/Terryc21/bug-echo) ![Codex + Claude Code](https://img.shields.io/badge/Codex%20%2B%20Claude%20Code-Skill-blueviolet)
 
 **You just fixed a bug. Is the same mistake somewhere else in your project?**
 
-bug-echo looks at the fix you just made, works out what the underlying mistake was, and searches
-the rest of your code for the same thing hiding elsewhere. You get a short report: here's a real
-one, here's a false alarm, here's one you should look at yourself.
+bug-echo is a free skill for [Claude Code](https://claude.com/claude-code) and Codex. After you fix a bug, it reads
+what you changed, works out what the mistake was, and searches the rest of your code for the same thing. You get a
+list of the places it found, each one judged as a real bug, a false alarm, or something to look at yourself.
 
-*4 min read · [how it works](TECHNICAL.md) · [what changed](CHANGELOG.md)*
+A linter checks your code against problems somebody wrote down in advance. bug-echo looks for one thing: the bug
+that just proved it was real, in your own code.
 
----
+It reads code in any language Claude Code or Codex can read. So far it has been tested on Swift and TypeScript.
 
-## The problem
+**[Install](#install)** · **[Your first run](#your-first-run)** · **[See an example](#what-you-get)** · **[Limits](#limits)** · **[More from me](#more-from-me)**
 
-When you fix a bug, you fix it in one place. But the same mistake is often sitting in three other
-places you've forgotten about — copy-pasted, typed again from habit, or left behind when a
-refactor didn't reach every corner.
-
-Those copies wait. One of them breaks for a real user, weeks later.
-
-Finding them by hand means remembering every place the same shape could have appeared, which is
-exactly what people are worst at.
+Already comfortable with Claude Code? See the [technical guide](TECHNICAL.md).
 
 ---
 
-## Why this catches things your other tools don't
+## Install
 
-A linter checks your code against a list of problems somebody wrote down in advance. That's
-useful, and you should keep using one.
+You need [Claude Code](https://code.claude.com/docs/en/setup) first. Then pick **one** of these ways. If you use
+Codex, skip to [Codex](#codex).
 
-bug-echo works the other way round. It looks for one specific thing: **the bug that just proved
-it was real, in your own code, fifteen minutes ago.** Nobody had to predict it. Reality picked it
-out for you.
+### From inside Claude Code
 
-That's why it finds bugs your linter has no rule for — the bug was novel enough to need fixing in
-the first place.
-
-| A linter is better at | bug-echo is better at |
-|---|---|
-| Running on every save | Running once, after a fix |
-| Problems everyone already knows about | The specific bug you just hit |
-| Style and formatting | Copies of your latest real bug |
-| Mature, well-tested rules | New bugs nobody wrote a rule for |
-
-**The safeguard.** Before searching, bug-echo tests its understanding against the broken version
-of your file. If it got the bug wrong, it stops rather than searching for the wrong thing. You
-never get a report built on a misunderstanding.
-
----
-
-## Install for Codex or Claude Code
-
-Both apps use the same skill in [`skills/bug-echo/`](skills/bug-echo/). No separate
-Codex copy or fork is needed. You need a coding assistant with access to your project;
-Git is needed to infer a pattern from a fix. This is not a custom GPT for browser chat.
-
-### Codex
-
-Ask Codex:
-
-> $skill-installer Install the bug-echo skill from https://github.com/Terryc21/bug-echo/tree/main/skills/bug-echo.
-
-Then, in your project:
+Paste this into the Claude Code prompt:
 
 ```text
-$bug-echo
-$bug-echo "await inside a forEach, so nothing actually waits"
-$bug-echo --version
+/plugin install bug-echo --marketplace Terryc21/bug-echo
 ```
 
-If it does not appear, start a fresh Codex session.
-
-### Claude Code
-
-Run these **one at a time inside Claude Code**, not Terminal:
+If your version of Claude Code doesn't accept that line, send these two instead, one at a time:
 
 ```text
 /plugin marketplace add Terryc21/bug-echo
@@ -84,194 +42,245 @@ Run these **one at a time inside Claude Code**, not Terminal:
 /plugin install bug-echo@bug-echo
 ```
 
-Then use the installed command (normally `/bug-echo:bug-echo`; check the `/` menu):
+### From your terminal
 
-```text
-/bug-echo:bug-echo
-/bug-echo:bug-echo "await inside a forEach, so nothing actually waits"
-/bug-echo:bug-echo --version
-```
-
-### One local checkout for both apps
-
-For contributors or anyone who wants both apps to read the exact same files, clone
-once and link the **skill subfolder** into both discovery locations:
+Paste this into your normal terminal window, not into Claude Code:
 
 ```bash
-git clone https://github.com/Terryc21/bug-echo.git /path/to/bug-echo
-mkdir -p ~/.agents/skills ~/.claude/skills
-ln -s /path/to/bug-echo/skills/bug-echo ~/.agents/skills/bug-echo
-ln -s /path/to/bug-echo/skills/bug-echo ~/.claude/skills/bug-echo
+claude plugin install bug-echo --marketplace Terryc21/bug-echo
 ```
 
-Replace `/path/to/bug-echo` with your checkout's absolute path. If either destination
-already exists, preserve it before replacing it; do not overwrite an existing skill
-blindly. For Claude Code, choose this manual install **or** the plugin, so two copies
-do not compete. A manual Claude install uses `/bug-echo`.
+### From GitHub, by cloning
 
-Update a linked checkout with `git -C /path/to/bug-echo pull --ff-only`; both apps then
-read that checkout. For a Codex copy installed by the installer, update or reinstall
-it from the same repository subfolder. For a Claude plugin install, update its
-marketplace and plugin. Start fresh sessions and ask `--version` to confirm the
-version **and loaded path**. A copied installation does not track GitHub automatically.
+Paste this into your terminal:
 
-The examples below use `/bug-echo` as shorthand. In Codex, substitute `$bug-echo`;
-for a Claude plugin, use its listed command. You can also ask in plain words.
+```bash
+git clone https://github.com/Terryc21/bug-echo.git ~/.claude/skills/bug-echo
+```
 
-After a bug fix, run the skill to look for siblings. A committed fix is convenient,
-but staged or unstaged fixes also work; name the source when several changes are present.
-No recent fix? Describe the pattern instead.
+### Check that it worked
 
----
+Start a new Claude Code session and type:
 
-## What a run looks like
+```text
+/bug-echo --version
+```
 
-A real one. I'd fixed a bug where saving on macOS closed the whole window.
+You should see the version number and the folder it was loaded from. If it asks to read its own files first, say yes.
+If Claude Code doesn't know the command, type `/bug-echo:bug-echo --version` instead.
 
-1. **Read my fix** and worked out the pattern.
-2. **Checked itself** against the broken version of the file. If it had misunderstood, it would
-   have stopped here.
-3. **Searched all 596 files.** Two seconds, three hits.
-4. **Read each one in context.** One was my own fix. One only looked similar and was harmless.
-   **One was real** — a "Done" button on the *same screen* with the same mistake, written
-   slightly differently.
-5. **Wrote a report** with the file, the line, how bad it was, and a suggested fix.
+### Codex
 
-That third one had been in shipping code for weeks. It would have found a user eventually.
+Ask Codex:
 
-**[Read the full report →](skills/bug-echo/examples/2026-05-03-bug-echo-deep-viewbuilder-crash.md)**
-· [the same thing in TypeScript](skills/bug-echo/examples/describe-mode-await-in-forEach.md)
-· [a run where the fix already existed elsewhere](skills/bug-echo/examples/canon-reference-implementation.md)
+```text
+$skill-installer Install the bug-echo skill from https://github.com/Terryc21/bug-echo/tree/main/skills/bug-echo
+```
 
-Each finding is labelled **BUG** (real), **WATCH** (fine today, one small step from breaking),
-**OK** (false alarm), or **REVIEW** (your call), with a file and line number.
+Then start it with `$bug-echo` wherever this page says `/bug-echo`. If it doesn't appear, start a new Codex session.
 
----
+<details>
+<summary><strong>Update or remove it</strong></summary>
 
-## When the bug lives between two files
+Run these in your terminal.
 
-This is the most useful thing in this README, so it isn't buried at the bottom.
+**Installed as a plugin** (the first two ways). To update, run both lines:
 
-Some bugs aren't in any one file. Every file is fine on its own, and the problem only appears in
-how they fit together.
+```bash
+claude plugin marketplace update bug-echo
+claude plugin update bug-echo@bug-echo
+```
 
-A real one from my app: a screen added a button to its toolbar — correct. Its parent screen added
-the same button — also correct. Neither file was wrong. But the parent drew the child inside its
-own navigation stack, the two toolbars merged, and you saw the button twice.
+To remove it:
 
-**There is nothing to search for there.** You can't grep for "a screen that adds a toolbar button
-while its parent also adds one." That isn't text, it's a relationship.
+```bash
+claude plugin uninstall bug-echo@bug-echo
+```
 
-**So stop searching for the bug and search for the ingredient.** The bug has no shape; the
-setup does:
+**Installed by cloning.** To update:
 
-1. **Search for one half.** In my case, every screen putting that button in a toolbar. 28 files.
-2. **Open each one's callers.** Is it drawn inline, shown as a sheet, or pushed as a new screen?
-   You cannot tell from the file itself.
-3. **Only some of those are bugs.** Inline under a parent that owns a toolbar is broken. A sheet
-   is fine — it gets its own. A pushed screen is fine.
+```bash
+git -C ~/.claude/skills/bug-echo pull --ff-only
+```
 
-Step 2 is the part no tool can do for you. Steps 1 and 3 are mechanical.
+To remove it, delete the folder `~/.claude/skills/bug-echo`.
 
-Mine took 20 minutes across 28 files and found nothing new. **That's still worth having** —
-"I checked, there aren't any more" beats "I wonder if there are more" the day before you ship.
+**Installed in Codex.** Codex keeps its own copy, which doesn't update by itself. Delete
+`~/.codex/skills/bug-echo`, then install it again.
 
-And here's the thing worth noticing: bug-echo would have handed me a 28-row list too, and every
-row would have been a false alarm, because putting that button in a toolbar isn't a bug by
-itself. I'd have done the walk anyway, after paying for a report first.
-
-> **When *every* match is a false alarm, that usually isn't a pattern that needs tightening. It's
-> a sign the bug isn't pattern-shaped and you've reached for the wrong tool.**
-
-**How to tell in advance:** could you spot the bug reading one file top to bottom? Then bug-echo
-is right. Would you need a second file open to know whether the first one is wrong? Do the walk.
-
-For SwiftUI I eventually turned this walk into its own skill,
-ui-path-radar, because I kept doing it by hand. It has since been retired;
-[workflow-audit](https://github.com/Terryc21/workflow-audit) covers that ground now.
+</details>
 
 ---
 
-## When not to bother
+## Your first run
 
-- Typos, one-character changes, anything isolated
-- One-off code nothing else calls
-- Cleanup where the pattern is on its way out anyway
-- A fix whose diff is mostly unrelated tidying — describe the bug in words instead
+A *skill* is a set of written instructions that Claude Code follows for one kind of job. You start this one by typing
+its name after a `/`.
 
-**Rule of thumb: if the bug surprised you, run it.** Surprise means the shape wasn't on your
-mental list of things to watch for, which makes it exactly the kind of thing likely to be sitting
-somewhere else unnoticed.
+1. Open Claude Code in your project.
+2. Fix a bug, or pick one you have just fixed. It can be your latest commit, or a change you haven't committed yet.
+3. Type:
 
----
+   ```text
+   /bug-echo
+   ```
 
-## What it can't do
+4. Read the list. At the end it asks whether to fix everything it found, fix only some, or leave it as a report.
 
-The skill finds what a search can express, judged with about 20 lines of surrounding code. It
-will not find:
+It doesn't change your code unless you choose a fix, and it doesn't commit unless you agree to that too.
 
-- **Bugs in the relationship between two correct files** — race conditions, coordination problems.
-  Every file passes on its own. ([What to do instead](#when-the-bug-lives-between-two-files).)
-- **Patterns buried in noise.** If the search matches 200 places and 195 are fine, the report is
-  unusable. Describe the pattern by hand instead.
-- **Fixes with no shape** — a reworded message, a changed constant, a comment. Nothing to learn
-  from.
+| You have | What to type |
+|---|---|
+| A fix you just made or committed | `/bug-echo` |
+| Several changes in progress | `/bug-echo use the change in SettingsStore.swift` |
+| A bug you can describe but haven't fixed | `/bug-echo "await inside a forEach, so nothing actually waits"` |
+| A project without git, or with only one commit | Describe the bug, as in the row above |
 
-**A clean run means no matches for that pattern. It does not mean no bugs.**
-
-For the rest: linters catch single-file style problems,
-[bug-prospector](https://github.com/Terryc21/bug-prospector) looks for what hasn't broken yet,
-profilers catch memory and concurrency, and tests catch wrong logic. bug-echo covers one slot —
-copies of the bug you just fixed.
+That last row matters for a new project. bug-echo learns from the before and after of a fix, and git is where it finds
+the "before". Without one, it tells you so and asks you to describe the bug instead.
 
 ---
 
-## bug-echo or bug-prospector?
+## Why I built it
 
-| | bug-echo | [bug-prospector](https://github.com/Terryc21/bug-prospector) |
-|---|---|---|
-| **Run it** | Right after fixing a bug | Before a release, after a crash |
-| **It asks** | "Where else is this same mistake?" | "What could go wrong that I haven't found?" |
-| **It needs** | The fix you just made | Just your code |
+When you fix a bug, you fix it in one place. But the same mistake is often sitting in three other places you've
+forgotten about: copy-pasted, typed again from habit, or left behind when a refactor didn't reach every corner.
+Finding them by hand means remembering every place the same shape could have appeared, which is exactly what people
+are worst at.
 
-Many people run both — prospector before releases, echo after every fix.
-
----
-
-## Where it stands
-
-**v1.8.0.** Used through real App Store release cycles on [Stuffolio](https://stuffolio.app), the
-app it was built for. Works in any language for finding the pattern; a few conveniences are
-Apple-specific.
-
-**Validation:** Three representative scans passed in each app: committed Swift, unstaged Swift,
-and a described TypeScript pattern. [Results, tested versions, and limits](fixtures/validation-2026-10-12.md).
-
-**[Full version history →](CHANGELOG.md)**
-
-**Contributing.** Pull requests welcome. One rule that matters: **projects under 500 files must
-keep scanning directly**, with none of the large-project machinery in the path. If a change puts
-extra steps in front of a small project's scan, it won't be accepted.
+Here is one from [Stuffolio](https://stuffolio.app), the app I built it for. Saving an item on the Mac closed the whole
+window. I fixed that and ran bug-echo. It searched 596 files and found three matches. One was my own fix, one only
+looked similar, and **one was real**: a Done button on the same screen with the same mistake, written slightly
+differently. I had already noted that button by hand. The search confirmed it and found no others.
 
 ---
 
-## Related skills
+## What you get
 
-[**bug-prospector**](https://github.com/Terryc21/bug-prospector): hunt for bugs before a release ·
-[**workflow-audit**](https://github.com/Terryc21/workflow-audit): trace SwiftUI behaviour ·
-[**time-bomb**](https://github.com/Terryc21/time-bomb): Swift code that crashes on aged data ·
-[**ui-enhancer**](https://github.com/Terryc21/ui-enhancer): screen-by-screen SwiftUI review ·
-[**unforget**](https://github.com/Terryc21/unforget): one file for everything you deferred ·
-[**prompter**](https://github.com/Terryc21/prompter): rewrite prompts before running them ·
-[**skill-reviewer**](https://github.com/Terryc21/skill-reviewer): candid reviews of other skills ·
-[**tutorial-creator**](https://github.com/Terryc21/tutorial-creator): lessons from your own code
+This is a real result, shortened. The project is a six-file Swift example that I use for testing bug-echo, and the run
+took 40 seconds. The fix was to a settings screen that hid a failed load by showing an empty list.
+
+> **Silenced `context.fetch` failure: 2 more places with the same bug**
+>
+> | # | Finding | Urgency | Risk if you fix it | Risk if you don't | Effort |
+> |---|---|---|---|---|---|
+> | 1 | `ItemStore.loadAll()` turns a failed fetch into `[]` | High | Low | High | Trivial |
+> | 2 | `CardViewModel.refresh()` turns a failed fetch into `[]` | Medium | Low | Medium | Trivial |
+>
+> **2. On-screen cards cleared on a failed refresh** at `Sources/Cards/CardView.swift:19`. A failed fetch sets
+> `visibleCards = []`, which throws away cards that loaded fine earlier and leaves no trace of the error.
+>
+> **Before:** if a refresh fails, the cards already on screen would probably vanish with no error.
+> **After (keeping the cards):** the user keeps seeing the last good cards.
+>
+> **Other matches:** `Sources/Items/PrefetchCache.swift:25` is **OK**. This is a best-effort cache, and its comment says
+> callers always do the real load separately.
+
+Every place it finds gets one of four labels:
+
+| Label | Meaning |
+|---|---|
+| **BUG** | The same mistake, and it matters here |
+| **WATCH** | Fine today, but one small change away from breaking |
+| **OK** | A false alarm, with the reason |
+| **REVIEW** | It can't tell, so you decide |
+
+With five matches or fewer, you read the result in the chat. With six or more, it also saves a report file in your
+project, in `.agents/research/`.
+
+Longer examples:
+
+- [A full report from Stuffolio](skills/bug-echo/examples/2026-05-03-bug-echo-deep-viewbuilder-crash.md), about a crash that only happened on real iPhones
+- [A run where the right fix already existed elsewhere](skills/bug-echo/examples/canon-reference-implementation.md), also from Stuffolio and shortened
+- [A TypeScript example](skills/bug-echo/examples/describe-mode-await-in-forEach.md), written to show the format. It isn't from a real project
 
 ---
 
-**New to skills?** A *skill* is a set of instructions your coding assistant follows.
-Install it once, invoke bug-echo in your app, and it performs the scan. Two words worth knowing: a
-**diff** is the before-and-after of a change you made, which is what bug-echo reads; a **sibling**
-is another place in your project with the same mistake.
+## When to run it
+
+**If the bug surprised you, run it.** Surprise means it wasn't on your mental list of things to watch for, so it may
+well be sitting somewhere else unnoticed.
+
+Skip it for:
+
+- Typos, one-character changes, and anything isolated
+- One-off code that nothing else calls
+- Code you are about to replace anyway
+
+---
+
+## Limits
+
+**A clean result means no matches for that one mistake. It does not mean no bugs.**
+
+- **It can misread your fix.** Before it searches, it checks that its search would have found the original bug, and
+  stops if not. That catches a search that is plainly wrong, but not every misunderstanding. Read the pattern it shows you.
+  When you describe a bug in words, there is no fix to check against.
+- **Mixed changes confuse it.** If your fix is buried in unrelated tidying, describe the bug in words.
+- **Very common patterns make noise.** If 25 or more places match, it should offer to narrow the search first.
+- **Some fixes have nothing to search for,** such as a reworded message or a changed number.
+- **It reads code. It doesn't run your app.** Build and test after you accept a fix.
+- **Judgments can vary** from one run to the next, because an AI makes them.
+- **It misses bugs that live between two files.** If each file is correct on its own and the problem is how they fit
+  together, there is no mistake to search for. A quick test: could you spot the bug by reading one file from top to
+  bottom? If not, search by hand for one half of the problem, then open everything that uses it. The guide has
+  [a worked example](TECHNICAL.md#when-the-bug-lives-between-two-files).
+
+For bugs you haven't met yet, use [bug-prospector](https://github.com/Terryc21/bug-prospector). bug-echo asks "where
+else is this mistake?", and bug-prospector asks "what could go wrong that I haven't found?"
+
+---
+
+## Questions and problems
+
+[Open an issue](https://github.com/Terryc21/bug-echo/issues) for a problem, or
+[start a discussion](https://github.com/Terryc21/bug-echo/discussions) for a question. I'd especially like to hear how
+it went on a project that isn't Swift.
+
+---
+
+## More from me
+
+**Find bugs that linters miss**
+
+- [**workflow-audit**](https://github.com/Terryc21/workflow-audit): traces what a user experiences while trying to finish a task in a SwiftUI app, and finds dead ends
+- [**bug-prospector**](https://github.com/Terryc21/bug-prospector): looks for hidden bugs, such as broken assumptions and unhandled states
+- [**time-bomb**](https://github.com/Terryc21/time-bomb): finds Swift code that passes every test and crashes weeks later, once the data gets old
+- [**ui-enhancer**](https://github.com/Terryc21/ui-enhancer): reviews one SwiftUI screen at a time from a screenshot and its code
+- [**one-star-risk**](https://github.com/Terryc21/one-star-risk): sorts your known issues by how likely each is to cost you an App Store rating
+
+**Work better with Claude Code**
+
+- [**prompter**](https://github.com/Terryc21/prompter): rewrites a prompt for clarity, only when that would help, and shows you first
+- [**unforget**](https://github.com/Terryc21/unforget): keeps everything you put off in one file per project
+- [**crew-chief**](https://github.com/Terryc21/crew-chief): turns one session into a coordinator for your other sessions
+- [**carry-on**](https://github.com/Terryc21/carry-on): hands a session off without losing work
+- [**shelf-life**](https://github.com/Terryc21/shelf-life): before a big plan, finds which of your rules, notes and hooks will get in its way
+
+**Learn, and check what others wrote**
+
+- [**tutorial-creator**](https://github.com/Terryc21/tutorial-creator): turns files from your own project into annotated lessons with a short quiz
+- [**lexicon**](https://github.com/Terryc21/lexicon): saves unfamiliar terms from a session, file or web page into subject glossaries
+- [**skill-reviewer**](https://github.com/Terryc21/skill-reviewer): reviews a Claude Code skill for safety, structure and how easily people will find it
+- [**inspect-before-install**](https://github.com/Terryc21/inspect-before-install): reads a stranger's repo before you run its install command
+
+---
+
+## Privacy
+
+bug-echo collects nothing. It has no server, no accounts and no analytics, and it sends nothing to me. It makes no
+network requests of its own.
+
+It reads the source files and git history of the project you run it in. The only files it writes are its reports, and
+any fixes you ask for. What it reads is processed by the app you run it in: by Anthropic in Claude Code, or by OpenAI
+in Codex, under your own account and settings. Anthropic's plugin directory may show me total install counts. Those
+come from the directory, not from bug-echo.
+
+---
+
+## License and credits
+
+Apache 2.0, see [LICENSE](LICENSE). What changed in each version is in the [changelog](CHANGELOG.md).
 
 <p>
 <a href="https://darkroastcoding.com/"><picture>
@@ -280,15 +289,9 @@ is another place in your project with the same mistake.
 </picture></a>
 </p>
 
-**Terry Nyberg**, [Dark Roast Coding LLC](https://darkroastcoding.com/). Built while shipping
-[Stuffolio](https://stuffolio.app) through real App Store submissions. If bug-echo has caught
-something for you, [a coffee](https://buymeacoffee.com/stuffolio) is appreciated — though a note
-about how it went on a non-Swift project is worth more.
+**Terry Nyberg**, [Dark Roast Coding LLC](https://darkroastcoding.com/). Built while getting
+[Stuffolio](https://stuffolio.app) ready for the App Store. If bug-echo has caught something for you,
+[a coffee](https://buymeacoffee.com/stuffolio) is appreciated, though a note about how it went on a non-Swift project
+is worth more.
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/stuffolio)
-
-Apache 2.0 — see [LICENSE](LICENSE).
-
-## Privacy
-
-bug-echo collects no data of its own. It has no server, no accounts, no telemetry and no analytics, and it sends nothing to its author. It reads source files in the project you point it at. When it saves a report, it writes it under `.agents/research/` in that project. It makes no network requests of its own. Anything it saves stays on your own machine. What you ask it to read is processed by Claude in your own session, under your own Anthropic terms and settings. Anthropic's plugin directory may show the author aggregate install counts; those come from the directory, not from the plugin.

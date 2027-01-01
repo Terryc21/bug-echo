@@ -201,7 +201,7 @@ Before running the full scan + classify + rate + write ceremony, run the validat
 
 **Execute:**
 
-1. Run a single Grep with the validated pattern across the project's source tree (use the search scope from Step 2A or the file's directory from Step 2B). No classification yet — just count `file:line` matches.
+1. Run a single Grep with the validated pattern across the project's whole source tree, or only the scope the user named (in the request or in Step 2A). In Step 2B inference mode, the fixed file's own directory is NOT the scope: siblings are often in other folders, and searching only there can report a false "no echoes". No classification yet — just count `file:line` matches.
 2. **Exclude sites you already swept (large-codebase multi-pass guard).** On a big codebase you will often bug-echo the *same* anti-pattern across several sessions as you chip away at it. Sites fixed-and-committed in a prior bug-echo run should not resurface as fresh candidates.
 
    **Gate — run this sub-step only when ALL of these hold:**
@@ -246,7 +246,7 @@ Options:
 
 On "Tighten first": present the current regex/AST pattern, propose one or two narrower variants with a one-line rationale each, and on the user's pick re-run Execute steps 1-4 (recount, re-exclude swept, re-exclude the fix site, re-bucket) with the tighter pattern. On "Sample first": classify 10 matches spread across the file list; if fewer than ~20% are BUG, recommend tightening and re-offer.
 
-This guard directly addresses the "heavily overloaded with false positives" case in the README's Honest Limits, moving the tightening decision *before* the expensive per-site classification rather than after.
+This guard directly addresses the "heavily overloaded with false positives" case in the README's Limits section, moving the tightening decision *before* the expensive per-site classification rather than after.
 
 **Why the buckets matter.** Across 18 real bug-echo runs on a 600-file Swift project, 2 found zero real bugs after the full ceremony and another 5 found 1-3. In those 7 cases (~39% of runs), the full `.agents/research/` write was over-spend — the report's structure carried more weight than the findings did. The recon-scout step matches output shape to actual signal. (Run-by-run data, and the limits of an N=18 single-codebase sample, are in [recon-scout-rationale.md](examples/recon-scout-rationale.md).)
 
@@ -291,7 +291,7 @@ Run the validated pattern across the codebase.
 
 ## Step 3.5: Sub-agent aggregation contract (>500-file branch only)
 
-This step governs the `Over 500 files` branch of Step 3.2 exclusively. **Codebases at or under 500 files never reach it** — they scan directly in the main agent and go straight to Step 4, so nothing here touches the common path (see § Scale invariants). On a large codebase the batched scan is the path that runs on essentially every run, so its merge must be deterministic rather than improvised.
+This step governs the `Over 500 files` branch of Step 3.2 exclusively. **Codebases at or under 500 files never reach it** — they scan directly in the main agent and go straight to Step 4, so nothing here touches the common path (see § Scale gates). On a large codebase the batched scan is the path that runs on essentially every run, so its merge must be deterministic rather than improvised.
 
 ### What each sub-agent receives
 

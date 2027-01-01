@@ -3,6 +3,16 @@
 All notable changes to bug-echo. Version numbers match the `metadata.version` field in
 `skills/bug-echo/SKILL.md` and both Claude plugin manifests.
 
+## v1.8.2 (2027-01-01)
+
+- The first count (Step 2.5) now says plainly that it searches the whole project, or only the
+  scope the user named. The old wording could be read as "search the fixed file's folder",
+  which could report "no echoes" while copies sat in other folders.
+- Correct references to two renamed sections: "Scale gates" in `WORKFLOW.md`, and "Limits" in
+  the README.
+- Rewrite the README for people new to skills, and correct its claims. Details for experienced
+  users are in `TECHNICAL.md`.
+
 ## v1.8.1 (2026-12-07)
 
 - The verify step and companion list no longer recommend `/radar-suite`, a router retired
